@@ -512,6 +512,15 @@ const (
 	MAV_CMD_CAMERA_START_MTI MAV_CMD = 2020
 	// Disable Moving Target Indicators (MTI) on streamed video.
 	MAV_CMD_CAMERA_STOP_MTI MAV_CMD = 2021
+	// Breach action for the next fence area in a geofence definition.
+	// This item applies only to the fence area immediately after it: a polygon (all of its vertices, e.g. MAV_CMD_NAV_FENCE_POLYGON_VERTEX_INCLUSION) or a circle (e.g. MAV_CMD_NAV_FENCE_CIRCLE_INCLUSION or MAV_CMD_NAV_FENCE_CIRCLE_EXCLUSION).
+	// Fence areas without a preceding MAV_CMD_NAV_SET_FENCE_ACTION use the action configured on the vehicle.
+	// The actions are tried in order: if the vehicle cannot start an action when the area is breached (for example RTL without a home position), it tries the next one.
+	// MAV_FENCE_ACTION_DEFAULT (or NaN) ends the list; any later actions must also be MAV_FENCE_ACTION_DEFAULT.
+	// The actions of a fence area are taken when that area becomes breached. If several areas become breached at the same time (for example where they overlap), which area's actions are taken is undefined.
+	// A flight stack must reject a geofence definition containing an action it does not support (MAV_MISSION_INVALID_PARAM1 to MAV_MISSION_INVALID_PARAM3), or in which this item is not immediately followed by a polygon or circle fence area (MAV_MISSION_ERROR).
+	// Flight stacks that do not support this item reject the geofence definition with MAV_MISSION_UNSUPPORTED.
+	MAV_CMD_NAV_SET_FENCE_ACTION MAV_CMD = 5006
 	// Used to manually set/unset emergency status for remote id.
 	// This is for compliance with MOC ASTM docs, specifically F358 section 7.7: "Emergency Status Indicator".
 	// The requirement can also be satisfied by automatic setting of the emergency status by flight stack, and that approach is preferred.
@@ -789,6 +798,7 @@ var value_to_label_MAV_CMD = map[MAV_CMD]string{
 	MAV_CMD_DO_SET_SYS_CMP_ID:                          "MAV_CMD_DO_SET_SYS_CMP_ID",
 	MAV_CMD_CAMERA_START_MTI:                           "MAV_CMD_CAMERA_START_MTI",
 	MAV_CMD_CAMERA_STOP_MTI:                            "MAV_CMD_CAMERA_STOP_MTI",
+	MAV_CMD_NAV_SET_FENCE_ACTION:                       "MAV_CMD_NAV_SET_FENCE_ACTION",
 	MAV_CMD_ODID_SET_EMERGENCY:                         "MAV_CMD_ODID_SET_EMERGENCY",
 	MAV_CMD_ESTIMATOR_SENSOR_ENABLE:                    "MAV_CMD_ESTIMATOR_SENSOR_ENABLE",
 	MAV_CMD_EXTERNAL_ATTITUDE_ESTIMATE:                 "MAV_CMD_EXTERNAL_ATTITUDE_ESTIMATE",
@@ -1014,6 +1024,7 @@ var label_to_value_MAV_CMD = map[string]MAV_CMD{
 	"MAV_CMD_DO_SET_SYS_CMP_ID":                          MAV_CMD_DO_SET_SYS_CMP_ID,
 	"MAV_CMD_CAMERA_START_MTI":                           MAV_CMD_CAMERA_START_MTI,
 	"MAV_CMD_CAMERA_STOP_MTI":                            MAV_CMD_CAMERA_STOP_MTI,
+	"MAV_CMD_NAV_SET_FENCE_ACTION":                       MAV_CMD_NAV_SET_FENCE_ACTION,
 	"MAV_CMD_ODID_SET_EMERGENCY":                         MAV_CMD_ODID_SET_EMERGENCY,
 	"MAV_CMD_ESTIMATOR_SENSOR_ENABLE":                    MAV_CMD_ESTIMATOR_SENSOR_ENABLE,
 	"MAV_CMD_EXTERNAL_ATTITUDE_ESTIMATE":                 MAV_CMD_EXTERNAL_ATTITUDE_ESTIMATE,
