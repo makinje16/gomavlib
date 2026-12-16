@@ -351,8 +351,8 @@ const (
 	// Request VTOL transition
 	MAV_CMD_DO_VTOL_TRANSITION MAV_CMD = 3000
 	// Request authorization to arm the vehicle to a external entity, the arm authorizer is responsible to request all data that is needs from the vehicle before authorize or deny the request.
-	// If approved the COMMAND_ACK message progress field should be set with period of time that this authorization is valid in seconds.
-	// If the authorization is denied COMMAND_ACK.result_param2 should be set with one of the reasons in MAV_ARM_AUTH_DENIED_REASON.
+	// If approved (MAV_RESULT_ACCEPTED), COMMAND_ACK.result_param2 is set to the time in seconds for which the authorization is valid.
+	// If denied or temporarily rejected (MAV_RESULT_DENIED, MAV_RESULT_TEMPORARILY_REJECTED), COMMAND_ACK.progress is set to a MAV_ARM_AUTH_DENIED_REASON, and COMMAND_ACK.result_param2 may contain additional information (such as the index of the waypoint that caused denial with MAV_ARM_AUTH_DENIED_REASON_INVALID_WAYPOINT).
 	MAV_CMD_ARM_AUTHORIZATION_REQUEST MAV_CMD = 3001
 	// This command sets the submode to standard guided when vehicle is in guided mode. The vehicle holds position and altitude and the user can input the desired velocities along all three axes.
 	MAV_CMD_SET_GUIDED_SUBMODE_STANDARD MAV_CMD = 4000
