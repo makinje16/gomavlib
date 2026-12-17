@@ -217,7 +217,17 @@ const (
 	// If the specified mode is not supported, the vehicle should ACK with MAV_RESULT_FAILED.
 	// See https://mavlink.io/en/services/standard_modes.html
 	MAV_CMD_DO_SET_STANDARD_MODE MAV_CMD = 262
-	// start running a mission
+	// Start running a mission plan.
+	// The autopilot should switch to its mission mode and run the mission.
+	// By default the mission resumes from the current mission item (as reported in MISSION_CURRENT).
+	// An autopilot may instead restart from the first item if the mission has already completed, or if it is configured to always restart.
+	// Jump counters (MAV_CMD_DO_JUMP) are reset when the mission restarts from the first item, but not when it resumes.
+	// This command must not arm the vehicle (arming is to be done using MAV_CMD_COMPONENT_ARM_DISARM).
+	// If the vehicle is disarmed, the autopilot may switch to mission mode so that the mission runs once it is armed, or it may NACK with MAV_RESULT_TEMPORARILY_REJECTED.
+	// If the mission is already running, the command should be ACKed and have no effect (use MAV_CMD_DO_SET_MISSION_CURRENT to change the current item).
+	// The command must be NACKed with an appropriate result if it cannot be executed as specified, and no changes (such as switching mode or setting the current mission item) may be made.
+	// It should be NACKed with MAV_RESULT_FAILED if no mission is present, or MAV_RESULT_DENIED if a param has a non-zero value that the autopilot does not support or that is not valid for the current mission.
+	// The default value of both params is 0 (do the default behaviour). Support for any other value is optional.
 	MAV_CMD_MISSION_START MAV_CMD = 300
 	// Actuator testing command. This is similar to MAV_CMD_DO_MOTOR_TEST but operates on the level of output functions, i.e. it is possible to test Motor1 independent from which output it is configured on. Autopilots must NACK this command with MAV_RESULT_TEMPORARILY_REJECTED while armed.
 	MAV_CMD_ACTUATOR_TEST MAV_CMD = 310
